@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime To-Do List Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="wallpaper-info">
+                <i class="fas fa-image"></i> <span id="current-wallpaper-title">Anime Wallpaper</span>
+            </div>
+            <h1><i class="fas fa-tasks"></i> Anime To-Do List Pro</h1>
+            <p>Kelola tugas Anda dengan fitur organisasi lengkap</p>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+        
+        <div class="controls">
+            <div class="date-filter">
+                <select id="dateFilter">
+                    <option value="all">Semua Task</option>
+                    <option value="today">Hari Ini</option>
+                    <option value="week">Minggu Ini</option>
+                    <option value="month">Bulan Ini</option>
+                </select>
+            </div>
+            <div class="category-filter">
+                <select id="categoryFilter">
+                    <option value="all">Semua Kategori</option>
+                    <option value="work">Pekerjaan</option>
+                    <option value="personal">Personal</option>
+                    <option value="study">Belajar</option>
+                    <option value="health">Kesehatan</option>
+                    <option value="shopping">Belanja</option>
+                </select>
+            </div>
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="working">Mode Kerja</button>
+                <button class="view-btn" data-view="review">Mode Review</button>
+                <button class="view-btn" data-view="categories">Kategori</button>
+            </div>
+        </div>
+        
+        <div class="input-section">
+            <input type="text" class="task-input" id="taskInput" placeholder="Tambahkan tugas baru...">
+            <select class="category-select" id="categorySelect">
+                <option value="work">Pekerjaan</option>
+                <option value="personal">Personal</option>
+                <option value="study" selected>Belajar</option>
+                <option value="health">Kesehatan</option>
+                <option value="shopping">Belanja</option>
+            </select>
+            <select class="priority-select" id="prioritySelect">
+                <option value="low">Prioritas Rendah</option>
+                <option value="medium" selected>Prioritas Medium</option>
+                <option value="high">Prioritas Tinggi</option>
+            </select>
+            <button class="add-btn" id="addBtn"><i class="fas fa-plus"></i> Tambah</button>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="pending">Aktif</button>
+            <button class="filter-btn" data-filter="completed">Selesai</button>
+            <button class="filter-btn" data-priority="high">Prioritas Tinggi</button>
+            <button class="filter-btn" data-priority="medium">Prioritas Medium</button>
+            <button class="filter-btn" data-priority="low">Prioritas Rendah</button>
+        </div>
+        
+        <div class="task-list" id="taskList">
+            <!-- Tasks will be added here dynamically -->
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-clipboard-list"></i>
+                <p>Tidak ada tugas. Tambahkan tugas baru!</p>
+            </div>
+        </div>
+        
+        <div class="review-section" id="reviewSection">
+            <div class="review-header">
+                <h2><i class="fas fa-chart-line"></i> Review Produktivitas</h2>
+                <button id="exportBtn" class="task-btn"><i class="fas fa-download"></i></button>
+            </div>
+            
+            <div class="review-stats">
+                <div class="stat-card">
+                    <h3 id="totalTasksStat">0</h3>
+                    <p>Total Tugas</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="completedTasksStat">0</h3>
+                    <p>Tugas Selesai</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="completionRate">0%</h3>
+                    <p>Rate Penyelesaian</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="avgCompletion">0</h3>
+                    <p>Rata-rata/Hari</p>
+                </div>
+            </div>
+            
+            <h3><i class="fas fa-history"></i> Riwayat Tugas Selesai</h3>
+            <div class="completed-tasks-list" id="completedTasksList">
+                <!-- Completed tasks will be added here -->
+            </div>
+        </div>
+        
+        <div class="categories-section" id="categoriesSection">
+            <h2><i class="fas fa-folder"></i> Kategori Tugas</h2>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Category cards will be added here -->
+            </div>
+        </div>
+        
+        <div class="stats">
+            <span id="totalTasks">Total: 0 tugas</span>
+            <span id="completedTasks">Selesai: 0</span>
+            <span id="productivityScore">Produktivitas: 0%</span>
+        </div>
+    </div>
+
+   <script src="index.js"></script>
+</body>
+</html>
